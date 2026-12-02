@@ -887,6 +887,15 @@ export const LO_SITE: Record<string, string> = {
   'Furniture items': 'ລາຍການເຟີນິເຈີ',
   'Cost categories': 'ໝວດຄ່າໃຊ້ຈ່າຍ',
   'Building size': 'ຂະໜາດອາຄານ',
+  // home-page photos (alt text) and page titles
+  'Bathroom with grey stone-look tiles, timber vanity and glass shower': 'ຫ້ອງນ້ຳ ປູກະເບື້ອງລາຍຫີນສີເທົາ, ຕູ້ອ່າງລ້າງໜ້າໄມ້ ແລະ ຫ້ອງອາບນ້ຳກະຈົກ',
+  'Bedroom with timber feature wall, upholstered bed and warm indirect lighting': 'ຫ້ອງນອນ ມີຝາເນັ້ນໄມ້, ຕຽງບຸຜ້າ ແລະ ໄຟສ່ອງທາງອ້ອມໂທນອົບອຸ່ນ',
+  'Modern two-storey house with timber soffits, stone cladding and a double carport': 'ເຮືອນທັນສະໄໝ 2 ຊັ້ນ ມີຝ້າຊາຍຄາໄມ້, ຜະໜັງຫີນ ແລະ ບ່ອນຈອດລົດ 2 ຄັນ',
+  'Walk-in closet with glass-front wardrobes, dressing table and herringbone floor': 'ຫ້ອງແຕ່ງຕົວ Walk-in ມີຕູ້ເສື້ອຜ້າໜ້າກະຈົກ, ໂຕະແຕ່ງໜ້າ ແລະ ພື້ນລາຍກ້າງປາ',
+  'Reference photo': 'ຮູບຕົວຢ່າງ',
+  'Page not found': 'ບໍ່ພົບໜ້ານີ້',
+  'Siriphonesay Construction Sole Co., Ltd. | Construction, Civil & Infrastructure Engineering — Vientiane, Lao PDR':
+    'Siriphonesay Construction Sole Co., Ltd. | ກໍ່ສ້າງ, ວິສະວະກຳໂຍທາ ແລະ ພື້ນຖານໂຄງລ່າງ — ນະຄອນຫຼວງວຽງຈັນ, ສປປ ລາວ',
   'Floor plan': 'ແຜນຜັງ',
   'Exterior materials': 'ວັດສະດຸພາຍນອກ',
   'Colours & themes': 'ສີ ແລະ ຊຸດສີ',
