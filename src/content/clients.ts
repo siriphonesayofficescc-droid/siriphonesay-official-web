@@ -17,6 +17,6 @@ export const clients: Client[] = [
   { id: 'betagro', name: 'Betagro', nameLo: 'ເບທາໂກຣ (Betagro)', logo: '/images/clients/betagro.png' },
   { id: 'crowne-plaza', name: 'Crowne Plaza Vientiane', nameLo: 'ໂຮງແຮມ Crowne Plaza ວຽງຈັນ', logo: '/images/clients/crowne-plaza.png' },
   { id: 'holiday-inn', name: 'Holiday Inn & Suites Vientiane', nameLo: 'ໂຮງແຮມ Holiday Inn & Suites ວຽງຈັນ', logo: '/images/clients/holiday-inn.png' },
-  { id: 'nazim', name: 'Nazim Restaurant', nameLo: 'ຮ້ານອາຫານ Nazim', logo: '/images/clients/nazim.png' },
+  { id: 'nazim', name: 'Nazim Restaurant', nameLo: 'ຮ້ານອາຫານ Nazim', logo: '/images/clients/nazim-logo.png' },
   { id: 'armi', name: 'ARMI (ສພປ)', nameLo: 'ສພປ / ARMI', logo: '/images/clients/armi.png' },
 ]
