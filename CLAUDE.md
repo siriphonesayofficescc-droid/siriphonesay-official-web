@@ -82,7 +82,7 @@ Environment: copy `.env.example` to `.env`. Every variable is optional. With non
 8. scandi01: the white car shows a striped "reflection" texture, and 47 small textures were not found (books, cans, some metal).
 
 ## Rules
-- Keep everything bilingual, EN + LO.
+- Keep everything bilingual, EN + LO. Public-site Lao comes from `src/i18n/lo-site.ts` (EN→LO dictionary + patterns) applied by `src/i18n/autoTranslate.ts`; **any new English text must get a line there** (dev console logs `[lo] missing:`). Brand/client names and technical abbreviations stay English. Put `translate="no"` on elements that must never be translated.
 - Don't break existing customer projects saved in localStorage/Supabase.
 - Don't claim a feature works without testing it.
 - Prices are indicative estimates: US$420–600/m² by finish.
