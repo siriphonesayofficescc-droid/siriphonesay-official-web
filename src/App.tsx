@@ -6,6 +6,7 @@ import Home from './pages/Home'
 import ProjectDetail from './pages/ProjectDetail'
 import ServiceDetail from './pages/ServiceDetail'
 import NotFound from './pages/NotFound'
+import { useAutoTranslate } from './i18n/autoTranslate'
 
 const DesignHouse = lazy(() => import('./pages/DesignHouse'))
 const Experience = lazy(() => import('./pages/Experience'))
@@ -18,6 +19,11 @@ const Loading = () => <div className="flex min-h-screen items-center justify-cen
 // Preview builds (single-file, sandboxed) use in-memory routing; static hosts without rewrites can use hash routing.
 const Router =
   import.meta.env.VITE_PREVIEW_SINGLEFILE === 'true' ? MemoryRouter : import.meta.env.VITE_HASH_ROUTER === 'true' ? HashRouter : BrowserRouter
+
+function AutoTranslate() {
+  useAutoTranslate()
+  return null
+}
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -36,6 +42,7 @@ function FooterGate() {
 export default function App() {
   return (
     <Router>
+      <AutoTranslate />
       <ScrollToTop />
       <Navbar />
       <Suspense fallback={<Loading />}>

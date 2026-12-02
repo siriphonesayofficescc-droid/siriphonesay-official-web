@@ -12,9 +12,9 @@ export default {
         gold: { DEFAULT: '#C9A96E', light: '#E4D2A6', dark: '#8E7444' },
       },
       fontFamily: {
-        display: ['"Archivo Variable"', 'Archivo', 'system-ui', 'sans-serif'],
+        display: ['"Archivo Variable"', 'Archivo', '"Noto Sans Lao"', 'system-ui', 'sans-serif'],
         sans: ['"Inter Variable"', 'Inter', '"Noto Sans Lao"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        mono: ['"JetBrains Mono"', '"Noto Sans Lao"', 'ui-monospace', 'monospace'],
         lao: ['"Noto Sans Lao"', 'sans-serif'],
       },
       letterSpacing: { widest2: '0.32em' },
