@@ -18,5 +18,6 @@ export const clients: Client[] = [
   { id: 'crowne-plaza', name: 'Crowne Plaza Vientiane', nameLo: 'ໂຮງແຮມ Crowne Plaza ວຽງຈັນ', logo: '/images/clients/crowne-plaza.png' },
   { id: 'holiday-inn', name: 'Holiday Inn & Suites Vientiane', nameLo: 'ໂຮງແຮມ Holiday Inn & Suites ວຽງຈັນ', logo: '/images/clients/holiday-inn.png' },
   { id: 'nazim', name: 'Nazim Restaurant', nameLo: 'ຮ້ານອາຫານ Nazim', logo: '/images/clients/nazim-logo.png' },
+  { id: 'khamphouvong', name: 'Khamphouvong Gold Shop', nameLo: 'ຮ້ານຄຳພູວົງ', logo: '/images/clients/khamphouvong.png' },
   { id: 'armi', name: 'ARMI (ສພປ)', nameLo: 'ສພປ / ARMI', logo: '/images/clients/armi.png' },
 ]
