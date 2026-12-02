@@ -60,7 +60,7 @@ export const LO_SITE: Record<string, string> = {
   // ─── hero ───────────────────────────────────────────────────────────────
   'Est.': 'ສ້າງຕັ້ງ',
   'Engineering the future.': 'ວິສະວະກຳເພື່ອອະນາຄົດ.',
-  'Building with confidence.': 'ກໍ່ສ້າງດ້ວຍຄວາມໝັ້ນໃຈ.',
+  'Building with confidence.': 'ກໍ່ສ້າງດ້ວຍ\u2060ຄວາມ\u2060ໝັ້ນ\u2060ໃຈ.', // \u2060 = keep on one line
   'Delivering reliable construction, engineering, and infrastructure solutions through technical expertise, innovation, and commitment to quality.':
     'ສະໜອງວຽກກໍ່ສ້າງ, ວິສະວະກຳ ແລະ ພື້ນຖານໂຄງລ່າງ ທີ່ເຊື່ອຖືໄດ້ ດ້ວຍຄວາມຊຳນານທາງເຕັກນິກ, ນະວັດຕະກຳ ແລະ ຄວາມມຸ່ງໝັ້ນດ້ານຄຸນນະພາບ.',
   'Design your dream house': 'ອອກແບບເຮືອນໃນຝັນຂອງທ່ານ',
