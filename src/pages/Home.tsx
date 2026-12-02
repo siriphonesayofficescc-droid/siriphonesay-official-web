@@ -37,7 +37,7 @@ function IntroOverlay() {
     <AnimatePresence>
       {!done && (
         <motion.div className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-ink" exit={{ opacity: 0, transition: { duration: 0.9, ease: 'easeInOut' } }} aria-hidden>
-          <motion.img src="/images/site/logo.png" alt="" className="h-20 w-auto" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} />
+          <motion.img src="/images/site/logo-scc.png" alt="" width={441} height={512} className="h-28 w-auto sm:h-32" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} />
           <div className="mt-8 h-px w-48 overflow-hidden bg-white/10">
             <motion.div className="h-full bg-gold" initial={{ x: '-100%' }} animate={{ x: '0%' }} transition={{ duration: 2.2, ease: 'easeInOut' }} />
           </div>

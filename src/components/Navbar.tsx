@@ -7,7 +7,7 @@ import { LANGS, setLang, useT } from '../lib/i18n'
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <span className="flex items-center gap-3">
-      <img src="/images/site/logo.png" alt="" width={44} height={48} className="h-9 w-auto sm:h-11" />
+      <img src="/images/site/logo-scc-128.png" alt="" width={41} height={48} className="h-9 w-auto sm:h-11" />
       {!compact && (
         <span className="flex flex-col leading-none">
           <span className="font-display text-[15px] font-extrabold uppercase tracking-[0.06em] text-mist" style={{ fontStretch: '88%' }}>
