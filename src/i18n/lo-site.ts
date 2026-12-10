@@ -887,6 +887,10 @@ export const LO_SITE: Record<string, string> = {
   'Furniture items': 'ລາຍການເຟີນິເຈີ',
   'Cost categories': 'ໝວດຄ່າໃຊ້ຈ່າຍ',
   'Building size': 'ຂະໜາດອາຄານ',
+  // company registration card (About)
+  'Siriphonesay Sole Co., Ltd (formerly Siriphonesay Construction Sole Co., Ltd.)': 'ບໍລິສັດ ສິຣິພອນໄຊ ຈຳກັດຜູ້ດຽວ (ຊື່ເກົ່າ: ບໍລິສັດ ສິຣິພອນໄຊ ກໍ່ສ້າງ ຈຳກັດຜູ້ດຽວ)',
+  'Enterprise Registration No. 072793 / amended 23 Nov 2026 (first registered 06 Dec 2022)': 'ໃບທະບຽນວິສາຫະກິດ ເລກທີ 072793/ຈທວ, ປ່ຽນແປງວັນທີ 23/11/2026 (ຈົດທະບຽນຄັ້ງທຳອິດ 06/12/2022)',
+  'Design, construction, building renovation and interior decoration': 'ບໍລິການອອກແບບ, ກໍ່ສ້າງ, ສ້ອມແປງເຄຫາສະຖານ ແລະ ຕົບແຕ່ງພາຍໃນ',
   // home-page photos (alt text) and page titles
   'Bathroom with grey stone-look tiles, timber vanity and glass shower': 'ຫ້ອງນ້ຳ ປູກະເບື້ອງລາຍຫີນສີເທົາ, ຕູ້ອ່າງລ້າງໜ້າໄມ້ ແລະ ຫ້ອງອາບນ້ຳກະຈົກ',
   'Bedroom with timber feature wall, upholstered bed and warm indirect lighting': 'ຫ້ອງນອນ ມີຝາເນັ້ນໄມ້, ຕຽງບຸຜ້າ ແລະ ໄຟສ່ອງທາງອ້ອມໂທນອົບອຸ່ນ',

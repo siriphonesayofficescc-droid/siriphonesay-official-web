@@ -112,7 +112,7 @@ export default function About() {
             <div className="eyebrow !text-[10px]">Company registration</div>
             <dl className="mt-5 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-2">
               {[
-                ['Legal name', company.name],
+                ['Legal name', r.legalName],
                 ['Enterprise code', r.enterpriseCode],
                 ['Registration', r.certificate],
                 ['Registered capital', r.registeredCapital],

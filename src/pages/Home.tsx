@@ -7,6 +7,7 @@ import About from '../sections/About'
 import Services from '../sections/Services'
 import Projects from '../sections/Projects'
 import Clients from '../sections/Clients'
+import Certificates from '../sections/Certificates'
 import Design from '../sections/Design'
 import Capabilities from '../sections/Capabilities'
 import WhyUs from '../sections/WhyUs'
@@ -87,6 +88,7 @@ export default function Home() {
         <Services />
         <Projects />
         <Clients />
+        <Certificates />
         <Design />
         <Capabilities />
         <WhyUs />

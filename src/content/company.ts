@@ -1,6 +1,6 @@
 /**
  * Company information — sourced from the company's Enterprise Registration
- * Certificate (No. 2783/ຈທວ, 06 Dec 2022), Business Operating Licence and the
+ * Certificate (No. 072793/ຈທວ, amended 23 Nov 2026; first No. 2783, 06 Dec 2022) and the
  * 2026 Company Profile. Edit here; every page reads from this file.
  */
 export const company = {
@@ -38,10 +38,12 @@ export const company = {
   ],
 
   registration: {
-    enterpriseCode: '01-00028235',
-    certificate: 'Enterprise Registration No. 2783 / 06 Dec 2022',
+    /** Name on the current Enterprise Registration (amended 23 Nov 2026) */
+    legalName: 'Siriphonesay Sole Co., Ltd (formerly Siriphonesay Construction Sole Co., Ltd.)',
+    enterpriseCode: '141167672000',
+    certificate: 'Enterprise Registration No. 072793 / amended 23 Nov 2026 (first registered 06 Dec 2022)',
     registeredCapital: 'LAK 4,000,000,000',
-    licensedActivity: 'Survey & design, construction and renovation of buildings',
+    licensedActivity: 'Design, construction, building renovation and interior decoration',
     authority: 'Ministry of Industry and Commerce, Lao PDR',
   },
 
