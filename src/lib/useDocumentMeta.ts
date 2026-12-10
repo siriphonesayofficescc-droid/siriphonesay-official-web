@@ -4,7 +4,7 @@ const BASE = 'Siriphonesay'
 
 export function useDocumentMeta(title?: string, description?: string) {
   useEffect(() => {
-    document.title = title ? `${title} | ${BASE}` : `${BASE} Sole Co., Ltd. | Construction, Civil & Infrastructure Engineering — Vientiane, Lao PDR`
+    document.title = title ? `${title} | ${BASE}` : `${BASE} Sole Co., Ltd | Construction, Civil & Infrastructure Engineering — Vientiane, Lao PDR`
     if (description) {
       let m = document.querySelector('meta[name="description"]')
       if (!m) {
