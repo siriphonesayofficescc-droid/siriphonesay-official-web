@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const BASE = 'Siriphonesay Construction'
+const BASE = 'Siriphonesay'
 
 export function useDocumentMeta(title?: string, description?: string) {
   useEffect(() => {

@@ -42,7 +42,7 @@ function IntroOverlay() {
           <div className="mt-8 h-px w-48 overflow-hidden bg-white/10">
             <motion.div className="h-full bg-gold" initial={{ x: '-100%' }} animate={{ x: '0%' }} transition={{ duration: 2.2, ease: 'easeInOut' }} />
           </div>
-          <div className="mt-5 font-mono text-[10px] uppercase tracking-[0.4em] text-steel">Siriphonesay Construction</div>
+          <div className="mt-5 font-mono text-[10px] uppercase tracking-[0.4em] text-steel">Siriphonesay</div>
         </motion.div>
       )}
     </AnimatePresence>

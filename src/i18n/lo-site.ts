@@ -16,7 +16,7 @@ export const LO_SITE: Record<string, string> = {
   // ─── navigation, header, footer ─────────────────────────────────────────
   'Skip to content': 'ຂ້າມໄປຫາເນື້ອຫາ',
   'Loading…': 'ກຳລັງໂຫຼດ…',
-  'Construction · Sole Co., Ltd.': 'ກໍ່ສ້າງ · ບໍລິສັດ ຈຳກັດຜູ້ດຽວ',
+  'Sole Co., Ltd.': 'ບໍລິສັດ ຈຳກັດຜູ້ດຽວ',
   Home: 'ໜ້າຫຼັກ',
   About: 'ກ່ຽວກັບ',
   'About Us': 'ກ່ຽວກັບພວກເຮົາ',
@@ -34,7 +34,7 @@ export const LO_SITE: Record<string, string> = {
   'Contact Us': 'ຕິດຕໍ່ພວກເຮົາ',
   'My designs': 'ແບບຂອງຂ້ອຍ',
   Main: 'ເມນູຫຼັກ',
-  'Siriphonesay Construction Sole Co., Ltd. — home': 'Siriphonesay Construction Sole Co., Ltd. — ໜ້າຫຼັກ',
+  'Siriphonesay Sole Co., Ltd — home': 'Siriphonesay Sole Co., Ltd — ໜ້າຫຼັກ',
   Language: 'ພາສາ',
   'Open menu': 'ເປີດເມນູ',
   'Close menu': 'ປິດເມນູ',
@@ -96,8 +96,8 @@ export const LO_SITE: Record<string, string> = {
   'Built on engineering.': 'ສ້າງດ້ວຍວິສະວະກຳ.',
   'Driven by quality.': 'ຂັບເຄື່ອນດ້ວຍຄຸນນະພາບ.',
   'A construction and engineering company based in Vientiane Capital, Lao PDR.': 'ບໍລິສັດກໍ່ສ້າງ ແລະ ວິສະວະກຳ ຕັ້ງຢູ່ນະຄອນຫຼວງວຽງຈັນ, ສປປ ລາວ.',
-  'Siriphonesay Construction Sole Co., Ltd. was established in 2022. The company grew out of work in infrastructure, building construction, and design and decoration, under the supervision of a leadership team that specialises in structural engineering and architecture.':
-    'Siriphonesay Construction Sole Co., Ltd. ສ້າງຕັ້ງຂຶ້ນໃນປີ 2022. ບໍລິສັດເຕີບໂຕມາຈາກວຽກພື້ນຖານໂຄງລ່າງ, ການກໍ່ສ້າງອາຄານ ແລະ ການອອກແບບຕົກແຕ່ງ ພາຍໃຕ້ການຊີ້ນຳຂອງທີມງານບໍລິຫານ ທີ່ຊ່ຽວຊານດ້ານວິສະວະກຳໂຄງສ້າງ ແລະ ສະຖາປັດຕະຍະກຳ.',
+  'Siriphonesay Sole Co., Ltd was established in 2022. The company grew out of work in infrastructure, building construction, and design and decoration, under the supervision of a leadership team that specialises in structural engineering and architecture.':
+    'Siriphonesay Sole Co., Ltd ສ້າງຕັ້ງຂຶ້ນໃນປີ 2022. ບໍລິສັດເຕີບໂຕມາຈາກວຽກພື້ນຖານໂຄງລ່າງ, ການກໍ່ສ້າງອາຄານ ແລະ ການອອກແບບຕົກແຕ່ງ ພາຍໃຕ້ການຊີ້ນຳຂອງທີມງານບໍລິຫານ ທີ່ຊ່ຽວຊານດ້ານວິສະວະກຳໂຄງສ້າງ ແລະ ສະຖາປັດຕະຍະກຳ.',
   'We build structures, residences, roads and site works, and water and drainage systems, with quality control at every stage of the construction process. Design and interior decoration services are also available.':
     'ພວກເຮົາກໍ່ສ້າງໂຄງສ້າງ, ເຮືອນພັກອາໄສ, ຖະໜົນ ແລະ ວຽກພື້ນທີ່, ລະບົບນ້ຳ ແລະ ລະບາຍນ້ຳ ໂດຍມີການຄວບຄຸມຄຸນນະພາບທຸກຂັ້ນຕອນຂອງການກໍ່ສ້າງ. ນອກຈາກນີ້ ຍັງມີບໍລິການອອກແບບ ແລະ ຕົກແຕ່ງພາຍໃນ.',
   Our: '',
@@ -292,7 +292,7 @@ export const LO_SITE: Record<string, string> = {
   'Send enquiry': 'ສົ່ງຄຳຖາມ',
   'Tell us about your project — location, scope, timeline *': 'ບອກພວກເຮົາກ່ຽວກັບໂຄງການຂອງທ່ານ — ສະຖານທີ່, ຂອບເຂດວຽກ, ໄລຍະເວລາ *',
   'Open in Google Maps →': 'ເປີດໃນ Google Maps →',
-  'Map — Siriphonesay Construction office, Ban Nongphaya, Xaythany District': 'ແຜນທີ່ — ສຳນັກງານ Siriphonesay Construction, ບ້ານໜອງພະຍາ, ເມືອງໄຊທານີ',
+  'Map — Siriphonesay office, Ban Nongphaya, Xaythany District': 'ແຜນທີ່ — ສຳນັກງານ Siriphonesay, ບ້ານໜອງພະຍາ, ເມືອງໄຊທານີ',
   'Sending…': 'ກຳລັງສົ່ງ…',
   'Thank you — we will reply within one working day.': 'ຂອບໃຈ — ພວກເຮົາຈະຕອບກັບພາຍໃນໜຶ່ງວັນລັດຖະການ.',
 
@@ -527,8 +527,8 @@ export const LO_SITE: Record<string, string> = {
     'ແຕ່ເດືອນພຶດສະພາ ຫາ ຕຸລາ ແມ່ນ້ຳຂອງ ແລະ ແມ່ນ້ຳອື່ນໆ ເຊັ່ນ ນ້ຳຄານ, ນ້ຳງື່ມ ແລະ ເຊບັ້ງໄຟ ຂຶ້ນສູງຫຼາຍແມັດ. ກະແສນ້ຳແຮງກັດເຊາະຕີນຕາຝັ່ງ, ເປີ້ນດ້ານເທິງພັງລົງ, ແລະ ຖະໜົນ, ເຮືອນ, ວັດ ແລະ ໄຮ່ນາ ຕາມແຄມນ້ຳ ສູນເສຍໄປ — ມັກຈະເພີ່ມຂຶ້ນທຸກໆປີ.',
   'Lasting protection starts below the waterline. A heavy rock or gabion toe stops scour, a geotextile filter keeps the soil from washing out through the stones, and a correctly graded revetment and drainage carry water away without destabilising the slope. Above the flood line, planting and a protected crest finish the job.':
     'ການປ້ອງກັນທີ່ຍືນຍົງ ເລີ່ມຈາກໃຕ້ລະດັບນ້ຳ. ຕີນຕາຝັ່ງຫີນໜັກ ຫຼື ກະຕ່າຫີນ ຢຸດການກັດເຊາະ, ແຜ່ນ geotextile ກັນບໍ່ໃຫ້ດິນໄຫຼອອກຜ່ານກ້ອນຫີນ, ແລະ ກຳແພງປ້ອງກັນທີ່ມີຄວາມຄ້ອຍຖືກຕ້ອງ ພ້ອມລະບົບລະບາຍນ້ຳ ພານ້ຳອອກໂດຍບໍ່ເຮັດໃຫ້ເປີ້ນເສຍຄວາມໝັ້ນຄົງ. ເໜືອລະດັບນ້ຳຖ້ວມ ການປູກພືດ ແລະ ການປ້ອງກັນສັນຕາຝັ່ງ ເຮັດໃຫ້ວຽກສົມບູນ.',
-  'Siriphonesay Construction combines its RTK and drone surveying with civil works capacity to deliver this end to end: survey and design, construction during the dry-season window, and monitoring after the first high-water season.':
-    'Siriphonesay Construction ລວມການສຳຫຼວດ RTK ແລະ ໂດຣນ ເຂົ້າກັບຄວາມສາມາດດ້ານວຽກໂຍທາ ເພື່ອດຳເນີນງານແບບຄົບວົງຈອນ: ສຳຫຼວດ ແລະ ອອກແບບ, ກໍ່ສ້າງໃນລະດູແລ້ງ ແລະ ຕິດຕາມຜົນຫຼັງລະດູນ້ຳຂຶ້ນທຳອິດ.',
+  'Siriphonesay combines its RTK and drone surveying with civil works capacity to deliver this end to end: survey and design, construction during the dry-season window, and monitoring after the first high-water season.':
+    'Siriphonesay ລວມການສຳຫຼວດ RTK ແລະ ໂດຣນ ເຂົ້າກັບຄວາມສາມາດດ້ານວຽກໂຍທາ ເພື່ອດຳເນີນງານແບບຄົບວົງຈອນ: ສຳຫຼວດ ແລະ ອອກແບບ, ກໍ່ສ້າງໃນລະດູແລ້ງ ແລະ ຕິດຕາມຜົນຫຼັງລະດູນ້ຳຂຶ້ນທຳອິດ.',
   'Construction window': 'ຊ່ວງເວລາກໍ່ສ້າງ',
   'Dry season, about November – April (low water)': 'ລະດູແລ້ງ, ປະມານເດືອນພະຈິກ – ເມສາ (ນ້ຳຕ່ຳ)',
   'Typical solutions': 'ວິທີແກ້ໄຂທົ່ວໄປ',
@@ -556,7 +556,7 @@ export const LO_SITE: Record<string, string> = {
   'Typical conditions and works': 'ສະພາບ ແລະ ວຽກທົ່ວໄປ',
   'Rock revetment with toe protection along a river in Laos — the type of works we design and build.': 'ກຳແພງຫີນ ພ້ອມປ້ອງກັນຕີນຕາຝັ່ງ ຕາມແມ່ນ້ຳໃນລາວ — ປະເພດວຽກທີ່ພວກເຮົາອອກແບບ ແລະ ກໍ່ສ້າງ.',
   'What happens without protection: bank erosion undermining a riverside road during high water.': 'ຖ້າບໍ່ມີການປ້ອງກັນ: ຕາຝັ່ງເຊາະເຈື່ອນ ກັດກິນຖະໜົນແຄມນ້ຳ ໃນຊ່ວງນ້ຳຂຶ້ນ.',
-  'Illustrative photos of riverbank conditions and works in Laos — not Siriphonesay Construction projects.': 'ຮູບປະກອບສະພາບ ແລະ ວຽກຕາຝັ່ງໃນລາວ — ບໍ່ແມ່ນໂຄງການຂອງ Siriphonesay Construction.',
+  'Illustrative photos of riverbank conditions and works in Laos — not Siriphonesay projects.': 'ຮູບປະກອບສະພາບ ແລະ ວຽກຕາຝັ່ງໃນລາວ — ບໍ່ແມ່ນໂຄງການຂອງ Siriphonesay.',
   'Wetland modification and rehabilitation works that improve water management and irrigation, reduce flooding, and create sustainable conditions for local communities.':
     'ວຽກປັບປຸງ ແລະ ຟື້ນຟູດິນທາມ ທີ່ປັບປຸງການຄຸ້ມຄອງນ້ຳ ແລະ ຊົນລະປະທານ, ຫຼຸດຜ່ອນນ້ຳຖ້ວມ ແລະ ສ້າງເງື່ອນໄຂທີ່ຍືນຍົງໃຫ້ຊຸມຊົນທ້ອງຖິ່ນ.',
   'Wetland rehabilitation and modification': 'ຟື້ນຟູ ແລະ ປັບປຸງດິນທາມ',
@@ -667,8 +667,8 @@ export const LO_SITE: Record<string, string> = {
   'per m² ·': 'ຕໍ່ ມ² ·',
   'm² total floor area': 'ມ² ພື້ນທີ່ລວມ',
   '+ site, outdoor & furniture': '+ ພື້ນທີ່, ພາຍນອກ ແລະ ເຟີນິເຈີ',
-  'Preliminary budget indication only — not a quotation or approved BOQ. Rates are set by Siriphonesay Construction and may change; final pricing is prepared by our estimating team after architectural, structural and site review. Excludes land, permits and design fees. Exchange rate used: 1 USD =':
-    'ເປັນພຽງງົບປະມານເບື້ອງຕົ້ນ — ບໍ່ແມ່ນໃບສະເໜີລາຄາ ຫຼື BOQ ທີ່ອະນຸມັດ. ອັດຕາລາຄາກຳນົດໂດຍ Siriphonesay Construction ແລະ ອາດມີການປ່ຽນແປງ; ລາຄາສຸດທ້າຍ ກະກຽມໂດຍທີມຄິດໄລ່ລາຄາຂອງພວກເຮົາ ຫຼັງຈາກກວດສອບດ້ານສະຖາປັດຕະຍະກຳ, ໂຄງສ້າງ ແລະ ພື້ນທີ່. ບໍ່ລວມຄ່າທີ່ດິນ, ໃບອະນຸຍາດ ແລະ ຄ່າອອກແບບ. ອັດຕາແລກປ່ຽນທີ່ໃຊ້: 1 USD =',
+  'Preliminary budget indication only — not a quotation or approved BOQ. Rates are set by Siriphonesay and may change; final pricing is prepared by our estimating team after architectural, structural and site review. Excludes land, permits and design fees. Exchange rate used: 1 USD =':
+    'ເປັນພຽງງົບປະມານເບື້ອງຕົ້ນ — ບໍ່ແມ່ນໃບສະເໜີລາຄາ ຫຼື BOQ ທີ່ອະນຸມັດ. ອັດຕາລາຄາກຳນົດໂດຍ Siriphonesay ແລະ ອາດມີການປ່ຽນແປງ; ລາຄາສຸດທ້າຍ ກະກຽມໂດຍທີມຄິດໄລ່ລາຄາຂອງພວກເຮົາ ຫຼັງຈາກກວດສອບດ້ານສະຖາປັດຕະຍະກຳ, ໂຄງສ້າງ ແລະ ພື້ນທີ່. ບໍ່ລວມຄ່າທີ່ດິນ, ໃບອະນຸຍາດ ແລະ ຄ່າອອກແບບ. ອັດຕາແລກປ່ຽນທີ່ໃຊ້: 1 USD =',
   'LAK.': 'ກີບ.',
   'Design this house in 3D →': 'ອອກແບບເຮືອນນີ້ໃນ 3D →',
   'Talk to our estimators': 'ລົມກັບທີມຄິດໄລ່ລາຄາ',
@@ -898,8 +898,8 @@ export const LO_SITE: Record<string, string> = {
   'Walk-in closet with glass-front wardrobes, dressing table and herringbone floor': 'ຫ້ອງແຕ່ງຕົວ Walk-in ມີຕູ້ເສື້ອຜ້າໜ້າກະຈົກ, ໂຕະແຕ່ງໜ້າ ແລະ ພື້ນລາຍກ້າງປາ',
   'Reference photo': 'ຮູບຕົວຢ່າງ',
   'Page not found': 'ບໍ່ພົບໜ້ານີ້',
-  'Siriphonesay Construction Sole Co., Ltd. | Construction, Civil & Infrastructure Engineering — Vientiane, Lao PDR':
-    'Siriphonesay Construction Sole Co., Ltd. | ກໍ່ສ້າງ, ວິສະວະກຳໂຍທາ ແລະ ພື້ນຖານໂຄງລ່າງ — ນະຄອນຫຼວງວຽງຈັນ, ສປປ ລາວ',
+  'Siriphonesay Sole Co., Ltd | Construction, Civil & Infrastructure Engineering — Vientiane, Lao PDR':
+    'Siriphonesay Sole Co., Ltd | ກໍ່ສ້າງ, ວິສະວະກຳໂຍທາ ແລະ ພື້ນຖານໂຄງລ່າງ — ນະຄອນຫຼວງວຽງຈັນ, ສປປ ລາວ',
   'Floor plan': 'ແຜນຜັງ',
   'Exterior materials': 'ວັດສະດຸພາຍນອກ',
   'Colours & themes': 'ສີ ແລະ ຊຸດສີ',
@@ -932,6 +932,6 @@ export const LO_PATTERNS: [RegExp, (m: RegExpMatchArray, tr: (s: string) => stri
   [/^(.+?) (\d{1,2})$/, (m, tr) => { const o = tr(m[1]); return o ? `${o} ${m[2]}` : null }],
   // room label with size: "Master bedroom 4.2 × 3.6 m"
   [/^(.+?) ([\d.]+ ?× ?[\d.]+ ?m²?)$/, (m, tr) => { const o = tr(m[1]); return o ? `${o} ${m[2]}` : null }],
-  // page titles: "Scandinavian-Style House | Siriphonesay Construction"
-  [/^(.+) \| (Siriphonesay Construction.*)$/, (m, tr) => { const o = tr(m[1]); return o ? `${o} | ${m[2]}` : null }],
+  // page titles: "Scandinavian-Style House | Siriphonesay"
+  [/^(.+) \| (Siriphonesay.*)$/, (m, tr) => { const o = tr(m[1]); return o ? `${o} | ${m[2]}` : null }],
 ]

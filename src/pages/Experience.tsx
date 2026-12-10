@@ -22,7 +22,7 @@ const FINISH: Record<CatalogHouse['finish'], string> = { standard: 'Standard fin
  */
 export default function Experience() {
   const { lang } = useT()
-  useDocumentMeta(lang === 'lo' ? 'ແບບເຮືອນ 3D' : '3D House Catalogue', 'Explore Siriphonesay Construction house designs in interactive 3D, with descriptions, room lists and estimated construction prices.')
+  useDocumentMeta(lang === 'lo' ? 'ແບບເຮືອນ 3D' : '3D House Catalogue', 'Explore Siriphonesay house designs in interactive 3D, with descriptions, room lists and estimated construction prices.')
   const rates = useRates()
   const { list, loading } = useHouseCatalog()
   const [params, setParams] = useSearchParams()

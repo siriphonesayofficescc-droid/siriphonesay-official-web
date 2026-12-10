@@ -4,7 +4,7 @@ import { news } from '../content/news'
 import { Arrow, Reveal, SectionHeading } from '../components/ui'
 
 export default function Careers() {
-  const mail = `mailto:${company.contact.email}?subject=${encodeURIComponent('Career application — Siriphonesay Construction')}`
+  const mail = `mailto:${company.contact.email}?subject=${encodeURIComponent('Career application — Siriphonesay')}`
   return (
     <>
       <section id="careers" className="relative border-t border-white/[0.06] bg-coal py-28 md:py-32">

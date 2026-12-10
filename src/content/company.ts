@@ -4,9 +4,9 @@
  * 2026 Company Profile. Edit here; every page reads from this file.
  */
 export const company = {
-  name: 'Siriphonesay Construction Sole Co., Ltd.',
-  shortName: 'Siriphonesay Construction',
-  laoName: 'ບໍລິສັດ ສີຣິພອນໄຊ ກໍ່ສ້າງ ຈຳກັດຜູ້ດຽວ',
+  name: 'Siriphonesay Sole Co., Ltd',
+  shortName: 'Siriphonesay',
+  laoName: 'ບໍລິສັດ ສິຣິພອນໄຊ ຈຳກັດຜູ້ດຽວ',
   tagline: 'Construction | Civil Works | MEP Works | Project Management',
   established: '2022',
 
@@ -19,7 +19,7 @@ export const company = {
   about: {
     lead: 'A construction and engineering company based in Vientiane Capital, Lao PDR.',
     paragraphs: [
-      'Siriphonesay Construction Sole Co., Ltd. was established in 2022. The company grew out of work in infrastructure, building construction, and design and decoration, under the supervision of a leadership team that specialises in structural engineering and architecture.',
+      'Siriphonesay Sole Co., Ltd was established in 2022. The company grew out of work in infrastructure, building construction, and design and decoration, under the supervision of a leadership team that specialises in structural engineering and architecture.',
       'We build structures, residences, roads and site works, and water and drainage systems, with quality control at every stage of the construction process. Design and interior decoration services are also available.',
     ],
   },

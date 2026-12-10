@@ -86,7 +86,7 @@ function initialDesign(hash: string, params: URLSearchParams): Design {
 
 export default function DesignHouse() {
   const { t, pick, lang } = useT()
-  useDocumentMeta(lang === 'lo' ? 'ອອກແບບເຮືອນ' : 'Design Your Dream House', 'Design, customise and walk through your future house in 3D, then get a preliminary construction budget and request a quotation from Siriphonesay Construction.')
+  useDocumentMeta(lang === 'lo' ? 'ອອກແບບເຮືອນ' : 'Design Your Dream House', 'Design, customise and walk through your future house in 3D, then get a preliminary construction budget and request a quotation from Siriphonesay.')
   const location = useLocation()
   const [params] = useSearchParams()
   const { user } = useAuth()

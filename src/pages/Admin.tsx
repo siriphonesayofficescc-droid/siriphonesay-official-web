@@ -367,7 +367,7 @@ export default function Admin() {
       <div className="container-site py-12">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="eyebrow">Siriphonesay Construction</span>
+            <span className="eyebrow">Siriphonesay</span>
             <h1 className="h-display mt-3 text-4xl text-mist">Admin dashboard</h1>
             <p className="mt-2 text-sm text-steel-light">{local ? 'Local mode — changes are stored in this browser only. Connect Supabase for a shared, secure dashboard.' : `${profile?.full_name ?? user?.email} · ${ROLE_LABEL[role]}`}</p>
           </div>

@@ -42,8 +42,8 @@ export default function Certificates() {
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-steel-dark">
             {lo
-              ? 'ເອກະສານທາງການຂອງບໍລິສັດ ທີ່ອອກໂດຍໜ່ວຍງານລັດ. ກົດເພື່ອເບິ່ງເອກະສານ. ສຳເນົາຕົ້ນສະບັບ ສາມາດຂໍໄດ້ສຳລັບການປະມູນ ແລະ ການກວດສອບ.'
-              : 'Official company documents issued by the Lao government. Click to view. Certified copies are available on request for tenders and due diligence.'}
+              ? 'ເອກະສານທາງການຂອງບໍລິສັດ ທີ່ອອກໂດຍໜ່ວຍງານລັດ. ກົດເພື່ອເບິ່ງເອກະສານ.'
+              : 'Official company documents issued by the Lao government. Click a card to view the document.'}
           </p>
         </Reveal>
 

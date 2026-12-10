@@ -74,7 +74,7 @@ export default function QuoteForm({ d, blocked, screenshots }: { d: Design; bloc
         {busy ? 'Submitting…' : t('quote.send')}
       </button>
       <p className="text-[11px] leading-snug text-steel">
-        Your design, selections and preliminary budget are sent to Siriphonesay Construction for professional review. Final pricing follows architectural and engineering checks.
+        Your design, selections and preliminary budget are sent to Siriphonesay for professional review. Final pricing follows architectural and engineering checks.
         {!backendEnabled && ' (Sent by email/form in this version.)'}
       </p>
     </form>

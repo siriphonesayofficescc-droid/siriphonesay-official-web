@@ -11,7 +11,7 @@ import type { Design, FinishLevel, Layout, RoofType } from './types'
 /**
  * PRELIMINARY construction budget indication.
  * Not a quotation and not an approved BOQ — final pricing is prepared by the
- * Siriphonesay Construction estimating team after architectural & engineering review.
+ * Siriphonesay estimating team after architectural & engineering review.
  *
  * Calibration (Nov 2026):
  *  • House rate set by the company: Standard 420 · Premium 510 · Luxury 600 USD per m² of floor area,

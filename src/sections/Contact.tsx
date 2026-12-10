@@ -131,7 +131,7 @@ export default function Contact() {
     { k: 'Telephone', v: c.phone, href: c.phoneHref },
     { k: 'WhatsApp', v: c.phone, href: c.whatsapp },
     { k: 'Email', v: c.email, href: `mailto:${c.email}` },
-    { k: 'Facebook', v: 'Siriphonesay Construction', href: c.facebook },
+    { k: 'Facebook', v: 'Siriphonesay', href: c.facebook },
     { k: 'Office hours', v: c.officeHours },
   ]
   return (
@@ -188,7 +188,7 @@ export default function Contact() {
           <Reveal delay={0.1} className="lg:col-span-12">
             <div className="relative h-[360px] overflow-hidden border border-white/[0.08]">
               <iframe
-                title="Map — Siriphonesay Construction office, Ban Nongphaya, Xaythany District"
+                title="Map — Siriphonesay office, Ban Nongphaya, Xaythany District"
                 src={`https://www.google.com/maps?q=${c.geo.lat},${c.geo.lng}&z=16&output=embed`}
                 className="h-full w-full grayscale invert-[0.92] hue-rotate-180 contrast-[0.9]"
                 loading="lazy"

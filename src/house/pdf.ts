@@ -230,7 +230,7 @@ export async function downloadDesignPdf(d: Design, opts: { images: string[]; cur
   doc.setFontSize(7.5)
   doc.setTextColor(110)
   const disc = doc.splitTextToSize(
-    'This is a PRELIMINARY BUDGET INDICATION generated automatically from the selections above. It is not a quotation and not an approved Bill of Quantities. Final pricing will be prepared and approved by the Siriphonesay Construction estimating team after review of architectural, structural and site requirements. Prices exclude land, permits and design fees unless stated.',
+    'This is a PRELIMINARY BUDGET INDICATION generated automatically from the selections above. It is not a quotation and not an approved Bill of Quantities. Final pricing will be prepared and approved by the Siriphonesay estimating team after review of architectural, structural and site requirements. Prices exclude land, permits and design fees unless stated.',
     PW - 2 * M,
   )
   doc.text(disc, M, y)

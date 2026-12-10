@@ -1,5 +1,5 @@
 /**
- * Content model for the Siriphonesay Construction website.
+ * Content model for the Siriphonesay website.
  * All editable content lives in /src/content/*.ts — components never hardcode
  * company, service or project data. To move to a headless CMS later
  * (Sanity, Strapi, Decap), map the CMS documents onto these same types.

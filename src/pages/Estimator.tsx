@@ -98,7 +98,7 @@ export default function Estimator() {
               ))}
             </ol>
             <p className="mt-4 text-[12px] leading-relaxed text-steel">
-              Preliminary budget indication only — not a quotation or approved BOQ. Rates are set by Siriphonesay Construction and may change; final pricing is prepared by our estimating team after architectural, structural and site review. Excludes land, permits and design fees. Exchange rate used: 1 USD = {rates.lakPerUsd.toLocaleString()} LAK.
+              Preliminary budget indication only — not a quotation or approved BOQ. Rates are set by Siriphonesay and may change; final pricing is prepared by our estimating team after architectural, structural and site review. Excludes land, permits and design fees. Exchange rate used: 1 USD = {rates.lakPerUsd.toLocaleString()} LAK.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <button className="btn-gold" onClick={() => navigate(`/design-your-house#d=${shareUrl(d).split('#d=')[1]}`)}>Design this house in 3D →</button>

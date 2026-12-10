@@ -105,7 +105,7 @@ export const services: Service[] = [
       paragraphs: [
         'From May to October the Mekong and rivers such as the Nam Khan, Nam Ngum and Xe Bang Fai rise by several metres. Fast water undercuts the toe of the bank, the slope above slides in, and riverside roads, houses, temples and farmland are lost — often a little more each year.',
         'Lasting protection starts below the waterline. A heavy rock or gabion toe stops scour, a geotextile filter keeps the soil from washing out through the stones, and a correctly graded revetment and drainage carry water away without destabilising the slope. Above the flood line, planting and a protected crest finish the job.',
-        'Siriphonesay Construction combines its RTK and drone surveying with civil works capacity to deliver this end to end: survey and design, construction during the dry-season window, and monitoring after the first high-water season.',
+        'Siriphonesay combines its RTK and drone surveying with civil works capacity to deliver this end to end: survey and design, construction during the dry-season window, and monitoring after the first high-water season.',
       ],
       facts: [
         { label: 'Construction window', value: 'Dry season, about November – April (low water)' },
@@ -126,7 +126,7 @@ export const services: Service[] = [
       { src: '/images/services/riverbank-erosion.webp', caption: 'What happens without protection: bank erosion undermining a riverside road during high water.' },
     ],
     galleryTitle: 'Typical conditions and works',
-    galleryNote: 'Illustrative photos of riverbank conditions and works in Laos — not Siriphonesay Construction projects.',
+    galleryNote: 'Illustrative photos of riverbank conditions and works in Laos — not Siriphonesay projects.',
   },
   {
     slug: 'environmental-wetland-infrastructure',

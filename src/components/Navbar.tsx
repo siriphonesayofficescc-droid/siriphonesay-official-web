@@ -13,7 +13,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
           <span className="font-display text-[15px] font-extrabold uppercase tracking-[0.06em] text-mist" style={{ fontStretch: '88%' }}>
             Siriphonesay
           </span>
-          <span className="mt-1 font-mono text-[8px] uppercase tracking-[0.22em] text-gold sm:text-[9px] sm:tracking-[0.34em]">Construction · Sole Co., Ltd.</span>
+          <span className="mt-1 font-mono text-[8px] uppercase tracking-[0.22em] text-gold sm:text-[9px] sm:tracking-[0.34em]">Sole Co., Ltd.</span>
         </span>
       )}
     </span>
