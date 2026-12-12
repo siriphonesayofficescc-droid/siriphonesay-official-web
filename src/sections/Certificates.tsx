@@ -150,10 +150,14 @@ export default function Certificates() {
           onClick={() => setOpen(null)}
         >
           <figure className="relative max-h-full" onClick={(e) => e.stopPropagation()}>
+            {/* the card thumbnail is already loaded: show it as the background until the sharp image arrives */}
             <img
               src={`/images/certificates/${open.id}.webp`}
               alt={lo ? open.titleLo : open.title}
-              className="max-h-[86vh] w-auto rounded-sm bg-white shadow-2xl"
+              width={990}
+              height={1400}
+              style={{ backgroundImage: `url(/images/certificates/${open.id}-thumb.webp)`, backgroundSize: '100% 100%' }}
+              className="h-[86vh] max-h-[86vh] w-auto max-w-[92vw] rounded-sm bg-white object-contain shadow-2xl"
               draggable={false}
               onContextMenu={(e) => e.preventDefault()}
             />
