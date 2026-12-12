@@ -12,16 +12,6 @@ const BADGE: Record<CertStatus, { en: string; lo: string; cls: string }> = {
 
 const GROUPS: { id: CertGroup; en: string; lo: string; noteEn?: string; noteLo?: string }[] = [
   { id: 'current', en: 'Current licences', lo: 'ໃບອະນຸຍາດປັດຈຸບັນ' },
-  {
-    id: 'previous', en: 'Previous licences & records', lo: 'ໃບອະນຸຍາດ ແລະ ເອກະສານທີ່ຜ່ານມາ',
-    noteEn: 'Earlier documents, shown with their original dates for a complete record.',
-    noteLo: 'ເອກະສານກ່ອນໜ້າ ສະແດງພ້ອມວັນທີເດີມ ເພື່ອໃຫ້ຂໍ້ມູນຄົບຖ້ວນ.',
-  },
-  {
-    id: 'related', en: 'Related company', lo: 'ບໍລິສັດໃນເຄືອ',
-    noteEn: 'Siriphonesay Research Development Consultant Sole Co., Ltd is a separate company under the same management.',
-    noteLo: 'ບໍລິສັດ ສິຣິພອນໄຊ ທີ່ປຶກສາດ້ານການຄົ້ນຄວ້າເພື່ອການພັດທະນາ ຈຳກັດຜູ້ດຽວ ເປັນບໍລິສັດແຍກຕ່າງຫາກ ພາຍໃຕ້ການບໍລິຫານດຽວກັນ.',
-  },
 ]
 
 function Card({ c, lo, compact, onOpen }: { c: Certificate; lo: boolean; compact: boolean; onOpen: () => void }) {
