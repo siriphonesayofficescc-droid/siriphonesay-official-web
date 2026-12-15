@@ -1,5 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { aiModelAvailable, createAiModel } from '../aiModel'
+import { measureAiModel, realSize } from '../aiMeasure'
 import { Link } from 'react-router-dom'
 import { backendEnabled, useAuth } from '../../lib/backend'
 import { defaultFacade } from '../defaults'
@@ -83,6 +84,7 @@ export default function PhotoMatch({
   setPhoto,
   onSide,
   onAiModel,
+  onUseEditable,
 }: {
   d: Design
   setD: (fn: (p: Design) => Design) => void
@@ -90,6 +92,8 @@ export default function PhotoMatch({
   setPhoto: (p: string | null) => void
   onSide: (side: 'front' | 'back') => void
   onAiModel: (url: string) => void
+  /** switch the 3D view back to the editable house */
+  onUseEditable?: () => void
 }) {
   const { user } = useAuth()
   const input = useRef<HTMLInputElement>(null)
@@ -107,6 +111,21 @@ export default function PhotoMatch({
       setAi({ busy: false, msg: 'AI model ready — shown in the 3D view.' })
     } catch (e) {
       setAi({ busy: false, msg: '', err: (e as Error).message })
+    }
+  }
+
+  // copy the AI model's size to the editable house (floor plan, walk inside, price)
+  const [fit, setFit] = useState<{ front: string; busy?: boolean; err?: string; w?: number; l?: number; h?: number; floors?: 1 | 2 | 3 }>({ front: '' })
+  const half = (x: number) => Math.round(x * 2) / 2
+  const measure = async () => {
+    const front = parseFloat(fit.front)
+    if (!d.aiModelUrl || !(front >= 4 && front <= 40)) return setFit((f) => ({ ...f, err: 'Type the real front width of the house in metres (4–40 m).' }))
+    setFit((f) => ({ ...f, busy: true, err: undefined }))
+    try {
+      const r = realSize(await measureAiModel(d.aiModelUrl), front)
+      setFit((f) => ({ ...f, busy: false, w: half(Math.min(30, Math.max(5, r.width))), l: half(Math.min(40, Math.max(6, r.depth))), h: r.height, floors: r.floors }))
+    } catch (e) {
+      setFit((f) => ({ ...f, busy: false, err: (e as Error).message }))
     }
   }
 
@@ -169,8 +188,34 @@ export default function PhotoMatch({
           </button>
           <div className="space-y-2 border border-gold/50 bg-gold/[0.06] p-3">
             <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold">✨ AI 3D model from this photo</div>
-            <p className="text-[11.5px] leading-snug text-steel-light">The AI builds a 3D model that looks like your photo (about 1–3 minutes). It is for viewing only — no rooms or price. Use the checklist below to build the editable, priced house.</p>
+            <p className="text-[11.5px] leading-snug text-steel-light">The AI builds a 3D model that looks like your photo (about 2–5 minutes). It shows the outside only. Copy its size to the editable house to get the floor plan, the inside view and the price.</p>
             {d.aiModelUrl && !ai.busy && <p className="text-[11px] text-emerald-200">✓ AI model ready — switch between “AI model” and “Editable” at the top of the 3D view.</p>}
+            {d.aiModelUrl && !ai.busy && (
+              <div className="space-y-2 border-t border-gold/30 pt-2">
+                <div className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-gold">Copy the AI model's size to the editable house</div>
+                <label className="flex items-center gap-2 text-[11.5px] text-steel-light">
+                  Real front width
+                  <input type="number" inputMode="decimal" min={4} max={40} step={0.5} value={fit.front} placeholder={String(d.building.w)} onChange={(e) => setFit({ front: e.target.value })} className="w-20 border border-white/20 bg-ink px-2 py-1 text-mist" aria-label="Real front width in metres" />
+                  m
+                </label>
+                <button className="w-full border border-gold/60 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-gold-light hover:bg-gold/10 disabled:opacity-40" disabled={fit.busy} onClick={measure}>
+                  {fit.busy ? 'Measuring…' : '📏 Measure the AI model'}
+                </button>
+                {fit.w && fit.l && fit.floors && (
+                  <div className="space-y-1.5 text-[11.5px] text-steel-light">
+                    <p>{`Measured: about ${fit.w} × ${fit.l} m, ${fit.h?.toFixed(1)} m high. Check and correct if needed:`}</p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <input type="number" step={0.5} min={5} max={30} value={fit.w} onChange={(e) => setFit((f) => ({ ...f, w: parseFloat(e.target.value) || f.w }))} className="w-16 border border-white/20 bg-ink px-2 py-1 text-mist" aria-label="Width in metres" />×
+                      <input type="number" step={0.5} min={6} max={40} value={fit.l} onChange={(e) => setFit((f) => ({ ...f, l: parseFloat(e.target.value) || f.l }))} className="w-16 border border-white/20 bg-ink px-2 py-1 text-mist" aria-label="Length in metres" />m
+                      {([1, 2, 3] as const).map((n) => <Chip key={n} on={fit.floors === n} label={`${n} floor${n > 1 ? 's' : ''}`} onClick={() => setFit((f) => ({ ...f, floors: n }))} />)}
+                    </div>
+                    <button className="btn-gold w-full" onClick={() => { resize(fit.w!, fit.l!, fit.floors!); setFit({ front: fit.front }); onUseEditable?.() }}>Apply to the editable house</button>
+                    <p className="text-[10.5px] text-steel">Rooms are laid out automatically. Add your own floor-plan pictures in “2D plan” to compare and adjust them.</p>
+                  </div>
+                )}
+                {fit.err && <p className="text-[11px] text-red-300">{fit.err}</p>}
+              </div>
+            )}
             <button className="btn-gold w-full disabled:opacity-40" disabled={ai.busy || !aiModelAvailable} onClick={makeAi}>
               {ai.busy ? ai.msg : d.aiModelUrl ? '✨ Make a new AI model' : '✨ Create AI 3D model'}
             </button>

@@ -1,4 +1,5 @@
-import { forwardRef, lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { forwardRef, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { shrinkPicture } from '../planImage'
 import { hasWebGL, performanceTier } from '../../lib/device'
 import { useT } from '../../lib/i18n'
 import FloorPlan2D from '../FloorPlan2D'
@@ -63,8 +64,11 @@ const ViewerShell = forwardRef<
     className?: string
     extra?: React.ReactNode
     cmd?: { name: CameraPreset; n: number }
+    /** the customer's own floor-plan pictures, index = floor */
+    planImages?: (string | null)[]
+    onPlanImage?: (floor: number, img: string | null) => void
   }
->(function ViewerShell({ d, layout, view, setView, onRoomClick, editFurniture, onSelectFurniture, onMoveFurniture, compact, className, extra, cmd }, ref) {
+>(function ViewerShell({ d, layout, view, setView, onRoomClick, editFurniture, onSelectFurniture, onMoveFurniture, compact, className, extra, cmd, planImages, onPlanImage }, ref) {
   const { t, lang } = useT()
   const [preset, setPreset] = useState<{ name: CameraPreset; n: number }>({ name: 'perspective', n: 0 })
   const [more, setMore] = useState(false)
@@ -77,6 +81,9 @@ const ViewerShell = forwardRef<
   const cycleLight = () => setView(!view.night ? { night: true, evening: true } : view.evening ? { night: true, evening: false } : { night: false, evening: false })
   const FLOOR_NAMES = ['Ground', 'First', 'Second', 'Third']
   const env = useMemo(() => ({ webgl: hasWebGL(), low: performanceTier() === 'low' }), [])
+  const [picOpacity, setPicOpacity] = useState(0.55)
+  const [picOn, setPicOn] = useState(true)
+  const picInput = useRef<HTMLInputElement>(null)
   const go = (name: CameraPreset) => {
     setView({ mode: 'orbit', plan: false })
     setPreset((p) => ({ name, n: p.n + 1 }))
@@ -95,14 +102,44 @@ const ViewerShell = forwardRef<
       {showPlan ? (
         <div className="absolute inset-0 flex flex-col">
           {!env.webgl && <p className="m-3 border border-gold/40 bg-ink/80 p-3 text-xs text-steel-light">Your device cannot display real-time 3D, so a 2D floor plan is shown instead. All design functions still work.</p>}
-          <div className="flex gap-1.5 p-3">
+          <div className="flex flex-wrap items-center gap-1.5 p-3">
             {Array.from({ length: d.floors }, (_, f) => (
               <button key={f} className={btn(view.planFloor === f)} onClick={() => setView({ planFloor: f })}>
                 {t('view.floors')} {f + 1}
               </button>
             ))}
+            {onPlanImage && (() => {
+              const f = Math.min(view.planFloor, d.floors - 1)
+              const pic = planImages?.[f]
+              return (
+                <>
+                  <input ref={picInput} type="file" accept="image/*" className="hidden" aria-label="Upload a floor-plan picture" onChange={async (e) => {
+                    const file = e.target.files?.[0]
+                    e.target.value = ''
+                    if (file) {
+                      onPlanImage(f, await shrinkPicture(file))
+                      setPicOn(true)
+                    }
+                  }} />
+                  <span className="mx-1 h-5 w-px bg-white/15" />
+                  {!pic ? (
+                    <button className={btn(false)} onClick={() => picInput.current?.click()} title="Add your own floor-plan picture for this floor">📎 Add plan picture</button>
+                  ) : (
+                    <>
+                      <button className={btn(picOn)} onClick={() => setPicOn(!picOn)}>{picOn ? 'Plan picture: on' : 'Plan picture: off'}</button>
+                      {picOn && <input type="range" min={0.15} max={1} step={0.05} value={picOpacity} onChange={(e) => setPicOpacity(+e.target.value)} className="w-24 accent-[#C9A96E]" aria-label="Plan picture strength" />}
+                      <button className={btn(false)} onClick={() => picInput.current?.click()}>Change</button>
+                      <button className={btn(false)} onClick={() => onPlanImage(f, null)}>Remove</button>
+                    </>
+                  )}
+                </>
+              )
+            })()}
           </div>
-          <FloorPlan2D d={d} layout={layout} floor={Math.min(view.planFloor, d.floors - 1)} selectedRoom={view.selectedRoom} onRoomClick={onRoomClick} lang={lang} className="min-h-0 flex-1 p-4" />
+          <FloorPlan2D d={d} layout={layout} floor={Math.min(view.planFloor, d.floors - 1)} selectedRoom={view.selectedRoom} onRoomClick={onRoomClick} lang={lang} className="min-h-0 flex-1 p-4" underlay={picOn ? planImages?.[Math.min(view.planFloor, d.floors - 1)] ?? undefined : undefined} underlayOpacity={picOpacity} />
+          {onPlanImage && planImages?.[Math.min(view.planFloor, d.floors - 1)] && picOn && (
+            <p className="px-4 pb-3 text-[10.5px] text-steel">{`Your picture is stretched to the building outline (${d.building.w} × ${d.building.l} m). Change the building size or the rooms to match it.`}</p>
+          )}
         </div>
       ) : showAi ? (
         <Suspense fallback={<div className="absolute inset-0 flex items-center justify-center font-mono text-xs uppercase tracking-[0.3em] text-steel">{t('common.loading')}</div>}>

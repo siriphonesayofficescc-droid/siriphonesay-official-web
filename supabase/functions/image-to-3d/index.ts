@@ -1,6 +1,6 @@
 // Supabase Edge Function: photo → AI 3D model (GLB) through fal.ai
 // Deploy:  supabase functions deploy image-to-3d --no-verify-jwt   (the function checks the signed-in user itself)
-// Secrets: supabase secrets set FAL_KEY=xxxx  [FAL_MODEL=tripo3d/h3.1/image-to-3d] [AI_DAILY_LIMIT=5]
+// Secrets: supabase secrets set FAL_KEY=xxxx  [FAL_MODEL=tripo3d/h3.1/image-to-3d] [AI_DAILY_LIMIT=5] [AI_FACE_LIMIT=100000]
 //
 // POST { action: 'submit', image: 'data:image/jpeg;base64,…', designRef }  → { id }
 // POST { action: 'status', id }                                            → { status, url?, error? }
@@ -9,6 +9,8 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 const FAL_KEY = Deno.env.get('FAL_KEY') ?? ''
 const MODEL = Deno.env.get('FAL_MODEL') ?? 'tripo3d/h3.1/image-to-3d'
 const LIMIT = Number(Deno.env.get('AI_DAILY_LIMIT') ?? '5')
+/** mesh detail of new AI models (the first test, without a limit, was 44 MB) */
+const FACE_LIMIT = Number(Deno.env.get('AI_FACE_LIMIT') ?? '100000')
 /** a job still unfinished after this long is given up (fal/Tripo normally needs 1–5 minutes) */
 const GIVE_UP_MS = 25 * 60 * 1000
 /** new Supabase API keys (JSON dictionaries, set by the platform); legacy anon/service_role keys as fallback (retired in 2027) */
@@ -90,7 +92,8 @@ Deno.serve(async (req) => {
     const res = await fetch(`https://queue.fal.run/${MODEL}`, {
       method: 'POST',
       headers: { Authorization: `Key ${FAL_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image_url: imageUrl, texture: true, pbr: true }),
+      // smaller files for phones: limit the mesh detail; colour texture only (no PBR maps)
+      body: JSON.stringify({ image_url: imageUrl, texture: true, pbr: false, face_limit: FACE_LIMIT }),
     })
     const q = await res.json().catch(() => ({}))
     if (!res.ok || !q.request_id) return json({ error: 'The AI service could not start. Please try again later.', detail: q }, 502)

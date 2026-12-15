@@ -11,7 +11,7 @@ const SHORT: Partial<Record<string, string>> = { master_bath: 'M. bath', bath: '
 const shortLabel = (t: string, lang: 'en' | 'lo') => (lang === 'en' ? SHORT[t] ?? roomLabel(t as never, lang) : roomLabel(t as never, lang))
 
 export default function FloorPlan2D({
-  d, layout, floor, theme = 'dark', selectedRoom, onRoomClick, lang = 'en', showFurniture = true, className,
+  d, layout, floor, theme = 'dark', selectedRoom, onRoomClick, lang = 'en', showFurniture = true, className, underlay, underlayOpacity = 0.55,
 }: {
   d: Design
   layout: Layout
@@ -22,6 +22,9 @@ export default function FloorPlan2D({
   lang?: 'en' | 'lo'
   showFurniture?: boolean
   className?: string
+  /** the customer's own floor-plan picture, stretched to the building outline, drawn under the rooms */
+  underlay?: string
+  underlayOpacity?: number
 }) {
   const { W, L } = layout
   const g = planFloor(d, layout, floor)
@@ -36,6 +39,8 @@ export default function FloorPlan2D({
   const rooms = layout.floors[floor]
   return (
     <svg viewBox={vb} className={className} style={{ background: c.bg }} role="img" aria-label={`Floor ${floor + 1} plan`}>
+      {underlay && <image href={underlay} x={-W / 2} y={-L / 2} width={W} height={L} preserveAspectRatio="none" opacity={underlayOpacity} />}
+      <g opacity={underlay ? Math.max(0.25, 1 - underlayOpacity * 0.85) : 1}>
       {rooms.map((r) => {
         const wet = r.type !== 'stair' && ['master_bath', 'bath', 'guest_bath', 'laundry'].includes(r.type)
         const sel = selectedRoom === r.id
@@ -129,6 +134,7 @@ export default function FloorPlan2D({
         <line x1={W / 2 + 0.8} x2={W / 2 + 0.8} y1={-L / 2} y2={L / 2} stroke={c.dim} strokeWidth={0.02} />
         <text x={W / 2 + 1.25} y={0} transform={`rotate(90 ${W / 2 + 1.25} 0)`}>{L.toFixed(1)} m</text>
         <text x={0} y={Y(L / 2) + 1.1} fontSize={0.36}>▼ FRONT / STREET</text>
+      </g>
       </g>
     </svg>
   )

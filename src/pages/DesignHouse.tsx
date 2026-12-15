@@ -119,6 +119,26 @@ export default function DesignHouse() {
       /* storage full — the photo stays for this visit */
     }
   }
+  // the customer's own floor-plan pictures, one per floor (kept in this browser, per project)
+  const planKey = (f: number) => `scc.planimg.${d.ref}.${f}`
+  const [planImgs, setPlanImgs] = useState<(string | null)[]>(() =>
+    [0, 1, 2].map((f) => {
+      try {
+        return localStorage.getItem(planKey(f))
+      } catch {
+        return null
+      }
+    }),
+  )
+  const setPlanImg = (f: number, img: string | null) => {
+    setPlanImgs((a) => a.map((x, i) => (i === f ? img : x)))
+    try {
+      if (img) localStorage.setItem(planKey(f), img)
+      else localStorage.removeItem(planKey(f))
+    } catch {
+      /* storage full — the picture stays for this visit */
+    }
+  }
   const [photoMode, setPhotoMode] = useState<'thumb' | 'overlay' | 'hidden'>('thumb')
   const [photoOpacity, setPhotoOpacity] = useState(0.5)
   const [versionsOpen, setVersionsOpen] = useState(false)
@@ -387,6 +407,7 @@ export default function DesignHouse() {
             up({ aiModelUrl: url })
             setView({ ai: true, plan: false, mode: 'orbit' })
           }}
+          onUseEditable={() => setView({ ai: false, plan: true, planFloor: 0, mode: 'orbit' })}
         />
         <PromptBox
           d={d}
@@ -804,6 +825,8 @@ export default function DesignHouse() {
             onSelectFurniture={(id) => setView({ selectedFurniture: id })}
             onMoveFurniture={(id, x, z) => updFurn(id, { x, z })}
             cmd={camCmd}
+            planImages={planImgs}
+            onPlanImage={setPlanImg}
           />
           {/* reference photo: thumbnail or overlay on the 3D view for comparison */}
           {refPhoto && photoMode === 'overlay' && view.mode === 'orbit' && (
