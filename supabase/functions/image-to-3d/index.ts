@@ -4,6 +4,7 @@
 //
 // POST { action: 'submit', image: 'data:image/jpeg;base64,…', designRef }  → { id }
 // POST { action: 'status', id }                                            → { status, url?, error? }
+// POST { action: 'read', plans: [dataURL…], views: [dataURL…] }           → { reading }  (AI reads floor plans + outside views)
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const FAL_KEY = Deno.env.get('FAL_KEY') ?? ''
@@ -11,6 +12,34 @@ const MODEL = Deno.env.get('FAL_MODEL') ?? 'tripo3d/h3.1/image-to-3d'
 const LIMIT = Number(Deno.env.get('AI_DAILY_LIMIT') ?? '5')
 /** mesh detail of new AI models (the first test, without a limit, was 44 MB) */
 const FACE_LIMIT = Number(Deno.env.get('AI_FACE_LIMIT') ?? '100000')
+/** "Read my plans & pictures": a vision model on fal.ai (billed by tokens, a few US cents per reading) */
+const VISION_MODEL = Deno.env.get('AI_VISION_MODEL') ?? 'google/gemini-2.5-flash'
+const READ_LIMIT = Number(Deno.env.get('AI_READ_LIMIT') ?? '15')
+const ROOM_TYPES = 'master_bed, bed, guest_bed, kids_bed, walkin, dressing, master_bath, bath, guest_bath, living, family, entertainment, lounge, dining, kitchen, kitchen2, pantry, laundry, storage, office, prayer, fitness, maid, utility, garage'
+const READ_PROMPT = `You are an architect reading a client's house pictures for a construction company in Laos.
+The FIRST {P} image(s) are FLOOR PLANS (one picture may show several floors side by side; read the labels and the room legend).
+The other image(s), if any, are OUTSIDE VIEWS of the same house (elevations or perspectives).
+Return ONLY one JSON object, no markdown, with exactly these keys:
+{
+ "floors": number of storeys with rooms (1, 2 or 3; a roof terrace is not a floor),
+ "building_width_m": overall width of the building along the street/front side in metres (estimate from typical room sizes: a bedroom is about 4 m, a 2-car garage about 6 m wide),
+ "building_depth_m": overall depth front to back in metres,
+ "rooms": [ { "floor": 0-based floor index (0 = ground), "type": one of [${ROOM_TYPES}], "qty": count, "name": the label on the plan } ],
+ "roof": "flat" | "gable" | "hip" | "shed",
+ "roof_terrace": true/false, "balcony": true/false, "pool": true/false, "garden": true/false,
+ "parking_cars": number of car spaces (0-4),
+ "wall_color": "white" | "off-white" | "beige" | "light-grey" | "grey" | "dark-grey" | "black",
+ "feature_material": "none" | "wood" | "stone" | "dark" | "concrete" | "brick",
+ "glass": "normal" | "wide" | "wall",
+ "finish": "standard" | "premium" | "luxury",
+ "style": "modern" | "tropical" | "minimal" | "resort" | "lao" | "industrial" | "nordic",
+ "notes": one or two short sentences: what the design is and anything unclear,
+ "confidence": "low" | "medium" | "high"
+}
+Room mapping: foyer, corridor, stairs, lift, atrium, void and terrace are NOT rooms (leave them out).
+Powder room or WC = guest_bath. En-suite of the master bedroom = master_bath. Living room = living. Family lounge = family. Lounge or sitting area = lounge.
+Gym = fitness. Study or office = office. Media or cinema room = entertainment. Walk-in closet = walkin. Maid room = maid. Laundry = laundry. Garage = garage (also set parking_cars).
+Count every bedroom and bathroom. If the pictures are not house plans, return {"floors":0,"notes":"why"}.`
 /** a job still unfinished after this long is given up (fal/Tripo normally needs 1–5 minutes) */
 const GIVE_UP_MS = 25 * 60 * 1000
 /** new Supabase API keys (JSON dictionaries, set by the platform); legacy anon/service_role keys as fallback (retired in 2027) */
@@ -59,6 +88,18 @@ function findGlb(o: unknown): string | null {
   return null
 }
 
+/** store a customer picture (data: URI) in the public ai-models bucket; providers need a normal web link */
+async function storePicture(admin: ReturnType<typeof createClient>, userId: string, dataUrl: string, tag: string): Promise<string | null> {
+  const m = /^data:(image\/(?:jpeg|jpg|png|webp));base64,(.+)$/.exec(dataUrl)
+  if (!m) return null
+  const ext = m[1] === 'image/png' ? 'png' : m[1] === 'image/webp' ? 'webp' : 'jpg'
+  const bytes = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0))
+  const path = `${userId}/${tag}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`
+  const up = await admin.storage.from('ai-models').upload(path, bytes, { contentType: m[1], upsert: true })
+  if (up.error) return null
+  return admin.storage.from('ai-models').getPublicUrl(path).data.publicUrl
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   if (!FAL_KEY) return json({ error: 'The AI 3D service is not configured (FAL_KEY missing).' }, 503)
@@ -78,17 +119,12 @@ Deno.serve(async (req) => {
     const { data: open } = await admin.from('ai_models').select('id').eq('user_id', u.user.id).in('status', ['queued', 'working']).gte('created_at', recent).order('created_at', { ascending: false }).limit(1).maybeSingle()
     if (open) return json({ id: open.id, resumed: true })
     const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString()
-    const { count } = await admin.from('ai_models').select('id', { count: 'exact', head: true }).eq('user_id', u.user.id).gte('created_at', since)
+    const { count } = await admin.from('ai_models').select('id', { count: 'exact', head: true }).eq('user_id', u.user.id).not('model', 'like', 'read:%').gte('created_at', since)
     if ((count ?? 0) >= LIMIT) return json({ error: `Daily limit reached (${LIMIT} AI models per day). Please try again tomorrow.` }, 429)
     // the provider (Tripo) must download the photo itself: store it and pass a normal web link, not a data: URI
-    const m = /^data:(image\/(?:jpeg|jpg|png|webp));base64,(.+)$/.exec(body.image)
-    if (!m) return json({ error: 'Please upload a JPEG or PNG photo under 3 MB.' }, 400)
-    const ext = m[1] === 'image/png' ? 'png' : m[1] === 'image/webp' ? 'webp' : 'jpg'
-    const photo = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0))
-    const photoPath = `${u.user.id}/photo-${Date.now()}.${ext}`
-    const upPhoto = await admin.storage.from('ai-models').upload(photoPath, photo, { contentType: m[1], upsert: true })
-    if (upPhoto.error) return json({ error: 'Could not upload the photo. Please try again.', detail: upPhoto.error.message }, 500)
-    const imageUrl = admin.storage.from('ai-models').getPublicUrl(photoPath).data.publicUrl
+    if (!/^data:image\/(?:jpeg|jpg|png|webp);base64,/.test(body.image)) return json({ error: 'Please upload a JPEG or PNG photo under 3 MB.' }, 400)
+    const imageUrl = await storePicture(admin, u.user.id, body.image, 'photo')
+    if (!imageUrl) return json({ error: 'Could not upload the photo. Please try again.' }, 500)
     const res = await fetch(`https://queue.fal.run/${MODEL}`, {
       method: 'POST',
       headers: { Authorization: `Key ${FAL_KEY}`, 'Content-Type': 'application/json' },
@@ -104,6 +140,42 @@ Deno.serve(async (req) => {
       .single()
     if (error) return json({ error: error.message }, 500)
     return json({ id: row.id })
+  }
+
+  if (body.action === 'read') {
+    const plans: unknown[] = Array.isArray(body.plans) ? body.plans.slice(0, 3) : []
+    const views: unknown[] = Array.isArray(body.views) ? body.views.slice(0, 4) : []
+    if (!plans.length) return json({ error: 'Please add at least one floor-plan picture.' }, 400)
+    const pics = [...plans, ...views]
+    if (pics.some((x) => typeof x !== 'string' || !/^data:image\/(?:jpeg|jpg|png|webp);base64,/.test(x) || x.length > 3_000_000)) return json({ error: 'Please use JPEG or PNG pictures under 2 MB each.' }, 400)
+    const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString()
+    const { count } = await admin.from('ai_models').select('id', { count: 'exact', head: true }).eq('user_id', u.user.id).like('model', 'read:%').gte('created_at', since)
+    if ((count ?? 0) >= READ_LIMIT) return json({ error: `Daily limit reached (${READ_LIMIT} readings per day). Please try again tomorrow.` }, 429)
+    const urls: string[] = []
+    for (const [i, p] of pics.entries()) {
+      const url = await storePicture(admin, u.user.id, p as string, i < plans.length ? 'plan' : 'view')
+      if (!url) return json({ error: 'Could not upload the pictures. Please try again.' }, 500)
+      urls.push(url)
+    }
+    const res = await fetch('https://fal.run/openrouter/router/vision', {
+      method: 'POST',
+      headers: { Authorization: `Key ${FAL_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: VISION_MODEL, image_urls: urls, prompt: READ_PROMPT.replace('{P}', String(plans.length)), temperature: 0.1, max_tokens: 2500 }),
+    })
+    const out = await res.json().catch(() => null)
+    const text: string = typeof out?.output === 'string' ? out.output : ''
+    let reading: Record<string, unknown> | null = null
+    try {
+      reading = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1))
+    } catch { /* not JSON */ }
+    const ok = res.ok && reading && Number(reading.floors) >= 1
+    await admin.from('ai_models').insert({
+      user_id: u.user.id, design_ref: String(body.designRef ?? '').slice(0, 40), model: `read:${VISION_MODEL}`, request_id: 'read', status_url: '', response_url: '',
+      status: ok ? 'done' : 'failed', error: ok ? null : JSON.stringify(out?.detail ?? text ?? 'no answer').slice(0, 300), done_at: new Date().toISOString(),
+    })
+    if (!res.ok) return json({ error: 'The AI could not read the pictures right now. Please try again later.', detail: out?.detail }, 502)
+    if (!ok) return json({ error: (reading?.notes as string) || 'The AI could not find a house floor plan in these pictures.' }, 422)
+    return json({ reading, cost: out?.usage?.cost })
   }
 
   if (body.action === 'status') {

@@ -19,6 +19,7 @@ import QuoteForm from '../house/ui/QuoteForm'
 import { CHARACTERS, designFromPrompt, PROMPT_EXAMPLES, randomExterior, type Character } from '../house/generate'
 import Inspector from '../house/ui/Inspector'
 import PhotoMatch from '../house/ui/PhotoMatch'
+import ReadPlans from '../house/ui/ReadPlans'
 import type { CameraPreset } from '../house/HouseViewer'
 import VersionsModal, { type CompareTarget } from '../house/ui/VersionsModal'
 import { adviseDesign, applyPackage, PACKAGES, type Advice, type PackageId } from '../house/advisor'
@@ -394,6 +395,12 @@ export default function DesignHouse() {
     // 0 describe / generate
     () => (
       <Panel title={STEPS[0][lang === 'lo' ? 1 : 0]}>
+        <ReadPlans
+          d={d}
+          setD={(fn) => setD((p) => ({ ...fn(p), updatedAt: new Date().toISOString() }))}
+          lang={lang}
+          onApplied={() => setView({ ai: false, plan: true, planFloor: 0, mode: 'orbit', selectedRoom: null, selectedFurniture: null })}
+        />
         <PhotoMatch
           d={d}
           setD={(fn) => setD((p) => ({ ...fn(p), updatedAt: new Date().toISOString() }))}
