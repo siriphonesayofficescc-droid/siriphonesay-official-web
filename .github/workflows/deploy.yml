@@ -41,8 +41,8 @@ jobs:
           # Optional. Set them under Settings → Secrets and variables → Actions → Variables.
           # Left empty, forms fall back to email and the site works without Supabase.
           VITE_FORM_ENDPOINT: ${{ vars.VITE_FORM_ENDPOINT }}
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://bvjoqqrbuzyhgyljmwex.supabase.co' }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || 'sb_publishable_3h9dYbIYu67jJundt7vx-g_x_AbtkGd' }}   # publishable key: safe in public code (RLS protects the data)
 
       - name: Publish to the server
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

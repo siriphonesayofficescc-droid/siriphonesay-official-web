@@ -1,5 +1,5 @@
 // Supabase Edge Function: photo → AI 3D model (GLB) through fal.ai
-// Deploy:  supabase functions deploy image-to-3d
+// Deploy:  supabase functions deploy image-to-3d --no-verify-jwt   (the function checks the signed-in user itself)
 // Secrets: supabase secrets set FAL_KEY=xxxx  [FAL_MODEL=tripo3d/h3.1/image-to-3d] [AI_DAILY_LIMIT=5]
 //
 // POST { action: 'submit', image: 'data:image/jpeg;base64,…', designRef }  → { id }
@@ -9,6 +9,17 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 const FAL_KEY = Deno.env.get('FAL_KEY') ?? ''
 const MODEL = Deno.env.get('FAL_MODEL') ?? 'tripo3d/h3.1/image-to-3d'
 const LIMIT = Number(Deno.env.get('AI_DAILY_LIMIT') ?? '5')
+/** new Supabase API keys (JSON dictionaries, set by the platform); legacy anon/service_role keys as fallback (retired in 2027) */
+function supaKey(dict: string, legacy: string): string {
+  try {
+    const o = JSON.parse(Deno.env.get(dict) ?? '{}') as Record<string, string>
+    const k = o.default ?? Object.values(o)[0]
+    if (k) return k
+  } catch { /* fall through */ }
+  return Deno.env.get(legacy) ?? ''
+}
+const PUBLIC_KEY = supaKey('SUPABASE_PUBLISHABLE_KEYS', 'SUPABASE_ANON_KEY')
+const SECRET_KEY = supaKey('SUPABASE_SECRET_KEYS', 'SUPABASE_SERVICE_ROLE_KEY')
 const cors = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -50,10 +61,10 @@ Deno.serve(async (req) => {
 
   // signed-in clients only
   const auth = req.headers.get('Authorization') ?? ''
-  const userClient = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, { global: { headers: { Authorization: auth } } })
+  const userClient = createClient(Deno.env.get('SUPABASE_URL')!, PUBLIC_KEY, { global: { headers: { Authorization: auth } } })
   const { data: u } = await userClient.auth.getUser()
   if (!u?.user) return json({ error: 'Please sign in to create an AI 3D model.' }, 401)
-  const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+  const admin = createClient(Deno.env.get('SUPABASE_URL')!, SECRET_KEY)
   const body = await req.json().catch(() => ({}))
 
   if (body.action === 'submit') {

@@ -76,7 +76,7 @@ Environment: copy `.env.example` to `.env`. Every variable is optional. With non
 2. M01: has no interior yet. When an interior model arrives, add `levels` (Ground 0.7 m, Upper 4.2 m in the model).
 3. Nasaiy: the model's floor-to-floor height is 3.0 m, but the drawings say 3.5 m.
 4. Before going live, run the latest lines at the bottom of `supabase/schema.sql` (e.g. `house_catalog.levels jsonb`).
-5. The photo → AI 3D model feature (fal.ai) is built but never tested live. It needs `FAL_KEY`. The owner said "leave it, fix later".
+5. Supabase connected (15 Dec 2026): project `siriphonesay-web` (ref bvjoqqrbuzyhgyljmwex, Singapore). Site URL + publishable key are set in `.github/workflows/deploy.yml`. Schema run. Edge Function `image-to-3d` deployed with JWT verification OFF (it checks the user itself) and reads the new SUPABASE_PUBLISHABLE_KEYS / SUPABASE_SECRET_KEYS (legacy keys retire 2027). Needs the `FAL_KEY` secret (owner adds it in Supabase → Edge Functions → Secrets). fal model tripo3d/h3.1/image-to-3d ≈ US$0.30 per model, 5 per user per day.
 6. Quote/screenshot downloads don't work inside the claude.ai preview (the sandbox blocks downloads). On the real website they work.
 7. Serve `.glb` with gzip/brotli on the host (Nasaiy 17.6 MB, M01 7.4 MB, Scandinavian 21.7 MB → 12.8 MB gzipped). Re-converting scandi01 with `convert-model` (tree tolerance) would likely shrink it.
 8. scandi01: the white car shows a striped "reflection" texture, and 47 small textures were not found (books, cans, some metal).
