@@ -829,10 +829,10 @@ export default function DesignHouse() {
             onPlanImage={setPlanImg}
           />
           {/* reference photo: thumbnail or overlay on the 3D view for comparison */}
-          {refPhoto && photoMode === 'overlay' && view.mode === 'orbit' && (
+          {refPhoto && photoMode === 'overlay' && view.mode === 'orbit' && !view.plan && (
             <img src={refPhoto} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-contain" style={{ opacity: photoOpacity }} />
           )}
-          {refPhoto && view.mode === 'orbit' && (
+          {refPhoto && view.mode === 'orbit' && !view.plan && (
             <div className="absolute left-3 top-14 z-10 w-44 border border-white/15 bg-ink/85 p-1.5 backdrop-blur max-lg:top-[88px] max-sm:w-32">
               {photoMode === 'thumb' && <img src={refPhoto} alt="Reference photo" className="w-full" />}
               <div className="mt-1 flex gap-1">

@@ -102,7 +102,7 @@ const ViewerShell = forwardRef<
       {showPlan ? (
         <div className="absolute inset-0 flex flex-col">
           {!env.webgl && <p className="m-3 border border-gold/40 bg-ink/80 p-3 text-xs text-steel-light">Your device cannot display real-time 3D, so a 2D floor plan is shown instead. All design functions still work.</p>}
-          <div className="flex flex-wrap items-center gap-1.5 p-3">
+          <div className="flex flex-wrap items-center gap-1.5 px-3 pb-2 pt-14 max-lg:pt-[92px]">
             {Array.from({ length: d.floors }, (_, f) => (
               <button key={f} className={btn(view.planFloor === f)} onClick={() => setView({ planFloor: f })}>
                 {t('view.floors')} {f + 1}
