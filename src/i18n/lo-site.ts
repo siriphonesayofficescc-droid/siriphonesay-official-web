@@ -903,6 +903,10 @@ export const LO_SITE: Record<string, string> = {
   'Floor plan': 'ແຜນຜັງ',
   'Exterior materials': 'ວັດສະດຸພາຍນອກ',
   'Colours & themes': 'ສີ ແລະ ຊຸດສີ',
+  'This is taking longer than usual. Click the button again later to continue waiting; you will not be charged twice.':
+    'ໃຊ້ເວລາດົນກວ່າປົກກະຕິ. ກົດປຸ່ມອີກຄັ້ງພາຍຫຼັງເພື່ອລໍຖ້າຕໍ່; ທ່ານຈະບໍ່ຖືກເກັບເງິນສອງເທື່ອ.',
+  'The AI service is very busy right now. Please try again later.': 'ລະບົບ AI ກຳລັງຫຍຸ້ງຫຼາຍໃນຕອນນີ້. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.',
+  'The AI service could not start. Please try again later.': 'ລະບົບ AI ບໍ່ສາມາດເລີ່ມໄດ້. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.',
 }
 
 /** Text that changes with numbers or names. Each rule returns the Lao text, or null. */

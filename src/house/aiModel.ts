@@ -2,7 +2,7 @@ import { backendEnabled, supabase } from '../lib/backend'
 
 /**
  * AI 3D model from a photo (fal.ai through the Supabase Edge Function `image-to-3d`).
- * Returns the GLB URL. Polls every 5 s for up to 6 minutes.
+ * Returns the GLB URL. Polls every 5 s for up to 20 minutes; a second click resumes an unfinished job (no second charge).
  */
 export const aiModelAvailable = backendEnabled
 
@@ -21,15 +21,17 @@ export async function createAiModel(photo: string, designRef: string, onProgress
   }
   onProgress('Uploading your photo…')
   const { id } = await call({ action: 'submit', image: photo, designRef })
+  if (import.meta.env.DEV) console.info('[ai] job', id)
   const start = Date.now()
-  while (Date.now() - start < 6 * 60 * 1000) {
+  while (Date.now() - start < 20 * 60 * 1000) {
     if (signal?.aborted) throw new Error('Cancelled')
     await new Promise((r) => setTimeout(r, 5000))
     const s = await call({ action: 'status', id })
+    if (s.fal) console.info('[ai] provider status', s.fal)
     if (s.status === 'done' && s.url) return s.url as string
     if (s.status === 'failed') throw new Error(s.error || 'The AI could not build a model from this photo.')
     const secs = Math.round((Date.now() - start) / 1000)
     onProgress(s.status === 'working' ? `Building the 3D model… ${secs}s` : `Waiting in the queue${s.position ? ` (position ${s.position})` : ''}… ${secs}s`)
   }
-  throw new Error('This is taking longer than usual. Please try again in a few minutes.')
+  throw new Error('This is taking longer than usual. Click the button again later to continue waiting; you will not be charged twice.')
 }

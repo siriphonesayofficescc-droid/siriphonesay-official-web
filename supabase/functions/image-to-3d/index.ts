@@ -9,6 +9,8 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 const FAL_KEY = Deno.env.get('FAL_KEY') ?? ''
 const MODEL = Deno.env.get('FAL_MODEL') ?? 'tripo3d/h3.1/image-to-3d'
 const LIMIT = Number(Deno.env.get('AI_DAILY_LIMIT') ?? '5')
+/** a job still unfinished after this long is given up (fal/Tripo normally needs 1–5 minutes) */
+const GIVE_UP_MS = 25 * 60 * 1000
 /** new Supabase API keys (JSON dictionaries, set by the platform); legacy anon/service_role keys as fallback (retired in 2027) */
 function supaKey(dict: string, legacy: string): string {
   try {
@@ -69,6 +71,10 @@ Deno.serve(async (req) => {
 
   if (body.action === 'submit') {
     if (typeof body.image !== 'string' || !body.image.startsWith('data:image/') || body.image.length > 4_000_000) return json({ error: 'Please upload a JPEG or PNG photo under 3 MB.' }, 400)
+    // resume this user's unfinished job (a page reload or "try again") instead of paying for a second one
+    const recent = new Date(Date.now() - GIVE_UP_MS).toISOString()
+    const { data: open } = await admin.from('ai_models').select('id').eq('user_id', u.user.id).in('status', ['queued', 'working']).gte('created_at', recent).order('created_at', { ascending: false }).limit(1).maybeSingle()
+    if (open) return json({ id: open.id, resumed: true })
     const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString()
     const { count } = await admin.from('ai_models').select('id', { count: 'exact', head: true }).eq('user_id', u.user.id).gte('created_at', since)
     if ((count ?? 0) >= LIMIT) return json({ error: `Daily limit reached (${LIMIT} AI models per day). Please try again tomorrow.` }, 429)
@@ -92,18 +98,26 @@ Deno.serve(async (req) => {
     const { data: row } = await admin.from('ai_models').select('*').eq('id', body.id).eq('user_id', u.user.id).maybeSingle()
     if (!row) return json({ error: 'Not found' }, 404)
     if (row.status === 'done' || row.status === 'failed') return json({ status: row.status, url: row.glb_url, error: row.error })
-    const s = await fetch(row.status_url, { headers: { Authorization: `Key ${FAL_KEY}` } }).then((r) => r.json()).catch(() => null)
-    if (!s) return json({ status: row.status })
+    const r = await fetch(`${row.status_url}?logs=1`, { headers: { Authorization: `Key ${FAL_KEY}` } }).catch(() => null)
+    const s = r ? await r.json().catch(() => null) : null
+    const staff = await admin.from('profiles').select('role').eq('id', u.user.id).maybeSingle().then((x) => x.data?.role && x.data.role !== 'customer')
+    const debug = staff ? { fal: { http: r?.status, ...(s ?? {}), logs: Array.isArray(s?.logs) ? s.logs.slice(-5) : undefined } } : {}
+    if (!s || !s.status) return json({ status: row.status, ...debug })
     if (s.status !== 'COMPLETED') {
+      if (Date.now() - new Date(row.created_at).getTime() > GIVE_UP_MS) {
+        await admin.from('ai_models').update({ status: 'failed', error: 'Timed out at the AI provider.' }).eq('id', row.id)
+        return json({ status: 'failed', error: 'The AI service is very busy right now. Please try again later.', ...debug })
+      }
       const st = s.status === 'IN_PROGRESS' ? 'working' : 'queued'
       if (st !== row.status) await admin.from('ai_models').update({ status: st }).eq('id', row.id)
-      return json({ status: st, position: s.queue_position })
+      return json({ status: st, position: s.queue_position, ...debug })
     }
     const out = await fetch(row.response_url, { headers: { Authorization: `Key ${FAL_KEY}` } }).then((r) => r.json()).catch(() => null)
     const glb = findGlb(out)
     if (!glb) {
-      await admin.from('ai_models').update({ status: 'failed', error: 'No 3D model was returned.' }).eq('id', row.id)
-      return json({ status: 'failed', error: 'The AI could not build a 3D model from this photo. Try a clearer photo of the whole house.' })
+      const why = JSON.stringify(out?.detail ?? out ?? 'no output').slice(0, 300)
+      await admin.from('ai_models').update({ status: 'failed', error: `No 3D model was returned: ${why}` }).eq('id', row.id)
+      return json({ status: 'failed', error: 'The AI could not build a 3D model from this photo. Try a clearer photo of the whole house.', ...(staff ? { fal: out } : {}) })
     }
     // keep a permanent copy (provider links expire)
     const bytes = new Uint8Array(await (await fetch(glb)).arrayBuffer())
