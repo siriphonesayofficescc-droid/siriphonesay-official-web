@@ -13,7 +13,8 @@ const LIMIT = Number(Deno.env.get('AI_DAILY_LIMIT') ?? '5')
 /** mesh detail of new AI models (the first test, without a limit, was 44 MB) */
 const FACE_LIMIT = Number(Deno.env.get('AI_FACE_LIMIT') ?? '100000')
 /** "Read my plans & pictures": a vision model on fal.ai (billed by tokens, a few US cents per reading) */
-const VISION_MODEL = Deno.env.get('AI_VISION_MODEL') ?? 'google/gemini-2.5-flash'
+// first available one is used (models are retired over time; gemini-2.5-flash was gone by Dec 2026)
+const VISION_MODELS = [Deno.env.get('AI_VISION_MODEL'), 'google/gemini-3.7-flash', 'google/gemini-3.6-flash', 'google/gemini-3.5-flash'].filter(Boolean) as string[]
 const READ_LIMIT = Number(Deno.env.get('AI_READ_LIMIT') ?? '15')
 const ROOM_TYPES = 'master_bed, bed, guest_bed, kids_bed, walkin, dressing, master_bath, bath, guest_bath, living, family, entertainment, lounge, dining, kitchen, kitchen2, pantry, laundry, storage, office, prayer, fitness, maid, utility, garage'
 const READ_PROMPT = `You are an architect reading a client's house pictures for a construction company in Laos.
@@ -157,20 +158,33 @@ Deno.serve(async (req) => {
       if (!url) return json({ error: 'Could not upload the pictures. Please try again.' }, 500)
       urls.push(url)
     }
-    const res = await fetch('https://fal.run/openrouter/router/vision', {
-      method: 'POST',
-      headers: { Authorization: `Key ${FAL_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: VISION_MODEL, image_urls: urls, prompt: READ_PROMPT.replace('{P}', String(plans.length)), temperature: 0.1, max_tokens: 2500 }),
-    })
-    const out = await res.json().catch(() => null)
+    let res: Response | null = null
+    let out: any = null
+    let used = ''
+    for (const model of VISION_MODELS) {
+      used = model
+      res = await fetch('https://fal.run/openrouter/router/vision', {
+        method: 'POST',
+        headers: { Authorization: `Key ${FAL_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model, image_urls: urls, prompt: READ_PROMPT.replace('{P}', String(plans.length)), temperature: 0.1, max_tokens: 8000, reasoning: true }),
+      })
+      out = await res.json().catch(() => null)
+      // try the next model only when this one is retired or unknown
+      if (res.ok || !/no longer available|not a valid model|unknown model|no provider/i.test(JSON.stringify(out?.detail ?? ''))) break
+    }
+    if (!res) return json({ error: 'The AI could not read the pictures right now. Please try again later.' }, 502)
     const text: string = typeof out?.output === 'string' ? out.output : ''
     let reading: Record<string, unknown> | null = null
-    try {
-      reading = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1))
-    } catch { /* not JSON */ }
+    // the answer may contain the model's reasoning before the JSON: take the last object that has "floors"
+    for (let i = text.indexOf('{'); i >= 0 && !reading; i = text.indexOf('{', i + 1)) {
+      try {
+        const o = JSON.parse(text.slice(i, text.lastIndexOf('}') + 1))
+        if (o && typeof o === 'object' && 'floors' in o) reading = o
+      } catch { /* not here */ }
+    }
     const ok = res.ok && reading && Number(reading.floors) >= 1
     await admin.from('ai_models').insert({
-      user_id: u.user.id, design_ref: String(body.designRef ?? '').slice(0, 40), model: `read:${VISION_MODEL}`, request_id: 'read', status_url: '', response_url: '',
+      user_id: u.user.id, design_ref: String(body.designRef ?? '').slice(0, 40), model: `read:${used}`, request_id: 'read', status_url: '', response_url: '',
       status: ok ? 'done' : 'failed', error: ok ? null : JSON.stringify(out?.detail ?? text ?? 'no answer').slice(0, 300), done_at: new Date().toISOString(),
     })
     if (!res.ok) return json({ error: 'The AI could not read the pictures right now. Please try again later.', detail: out?.detail }, 502)
