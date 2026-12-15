@@ -78,10 +78,19 @@ Deno.serve(async (req) => {
     const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString()
     const { count } = await admin.from('ai_models').select('id', { count: 'exact', head: true }).eq('user_id', u.user.id).gte('created_at', since)
     if ((count ?? 0) >= LIMIT) return json({ error: `Daily limit reached (${LIMIT} AI models per day). Please try again tomorrow.` }, 429)
+    // the provider (Tripo) must download the photo itself: store it and pass a normal web link, not a data: URI
+    const m = /^data:(image\/(?:jpeg|jpg|png|webp));base64,(.+)$/.exec(body.image)
+    if (!m) return json({ error: 'Please upload a JPEG or PNG photo under 3 MB.' }, 400)
+    const ext = m[1] === 'image/png' ? 'png' : m[1] === 'image/webp' ? 'webp' : 'jpg'
+    const photo = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0))
+    const photoPath = `${u.user.id}/photo-${Date.now()}.${ext}`
+    const upPhoto = await admin.storage.from('ai-models').upload(photoPath, photo, { contentType: m[1], upsert: true })
+    if (upPhoto.error) return json({ error: 'Could not upload the photo. Please try again.', detail: upPhoto.error.message }, 500)
+    const imageUrl = admin.storage.from('ai-models').getPublicUrl(photoPath).data.publicUrl
     const res = await fetch(`https://queue.fal.run/${MODEL}`, {
       method: 'POST',
       headers: { Authorization: `Key ${FAL_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image_url: body.image, texture: true, pbr: true }),
+      body: JSON.stringify({ image_url: imageUrl, texture: true, pbr: true }),
     })
     const q = await res.json().catch(() => ({}))
     if (!res.ok || !q.request_id) return json({ error: 'The AI service could not start. Please try again later.', detail: q }, 502)
@@ -115,9 +124,10 @@ Deno.serve(async (req) => {
     const out = await fetch(row.response_url, { headers: { Authorization: `Key ${FAL_KEY}` } }).then((r) => r.json()).catch(() => null)
     const glb = findGlb(out)
     if (!glb) {
-      const why = JSON.stringify(out?.detail ?? out ?? 'no output').slice(0, 300)
+      const d0 = Array.isArray(out?.detail) ? out.detail[0] : null
+      const why = d0 ? `${d0.type}: ${d0.msg}` : JSON.stringify(out?.detail ?? out ?? 'no output').slice(0, 300)
       await admin.from('ai_models').update({ status: 'failed', error: `No 3D model was returned: ${why}` }).eq('id', row.id)
-      return json({ status: 'failed', error: 'The AI could not build a 3D model from this photo. Try a clearer photo of the whole house.', ...(staff ? { fal: out } : {}) })
+      return json({ status: 'failed', error: 'The AI could not build a 3D model from this photo. Try a clearer photo of the whole house.', ...(staff ? { fal: JSON.stringify(out?.detail ?? out).slice(0, 500) } : {}) })
     }
     // keep a permanent copy (provider links expire)
     const bytes = new Uint8Array(await (await fetch(glb)).arrayBuffer())
